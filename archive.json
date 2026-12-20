@@ -4,10 +4,10 @@
     "01": "여보세요",
     "02": "오, 당신이여",
     "03": "대답 없는 이름",
-    "05": "고백 부스",
-    "06": "스포큰 워드",
-    "08": "당직",
-    "10": "마지막 통화"
+    "04": "고백 부스",
+    "05": "스포큰 워드",
+    "06": "당직",
+    "07": "마지막 통화"
   },
   "items": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "date": "2026-12-15",
-      "no": "05",
+      "no": "04",
       "type": "text",
       "title": "번역 — 타인 데일 섬너, 12장 ‘청자를 찾아서: 20세기 서정시의 전화’",
       "text": "Tyne Daile Sumner, ‘Looking for a Listener’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 12장, pp. 221–237.",
@@ -102,7 +102,7 @@
     },
     {
       "date": "2026-12-20",
-      "no": "06",
+      "no": "05",
       "type": "video",
       "title": "Taylor Mali, ‘What Teachers Make’",
       "text": "Taylor Mali, “What Teachers Make” — 스포큰 워드 공연, Bowery Poetry Club (2005년 11월), 약 3분.\n“Those who can’t do, teach”라는 말에 교사였던 시인이 답하는 시.\n\nYouTube: https://www.youtube.com/watch?v=RxsOVK4syxU\n책: What Teachers Make: In Praise of the Greatest Job in the World (Putnam, 2012)",

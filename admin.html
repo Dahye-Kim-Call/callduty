@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CALL DUTY 관리자</title>
-<meta name="claude:search" content="CALL DUTY 아카이브의 관리자 도구입니다. 날짜, 번호(01–10), 종류(사운드·이미지·텍스트·영상), 제목과 파일 이름을 입력해 archive.json 내용을 만들고 복사합니다. 흑백의 작은 글씨로 된 간단한 입력 양식과 목록, 업로드 순서 안내가 있습니다.">
+<meta name="claude:search" content="CALL DUTY 아카이브의 관리자 도구입니다. 날짜, 번호(01–07), 종류(사운드·이미지·텍스트·영상), 제목과 파일 이름을 입력해 archive.json 내용을 만들고 복사합니다. 흑백의 작은 글씨로 된 간단한 입력 양식과 목록, 업로드 순서 안내가 있습니다.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333)}
 *{box-sizing:border-box;min-width:0}
@@ -107,7 +107,7 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-let data={names:{},items:[]},NOS=["01","02","03","05","06","08","10"];
+let data={names:{},items:[]},NOS=["01","02","03","04","05","06","07"];
 const KEY="callduty-admin-draft";
 
 
