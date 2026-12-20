@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALL DUTY</title>
+<meta name="claude:search" content="CALL DUTY는 열 개의 에피소드로 이루어진 말과 목소리의 아카이브 웹사이트입니다. 방문자는 에피소드마다 사운드, 이미지, 일기와 리서치 작업노트를 열어 보고, 스포큰 워드·구술 시·돈호법·고백 퍼포먼스 참여를 신청할 수 있습니다. 흰 바탕(흑백 전환 가능)에 첫 화면의 작은 전화기 기호를 눌러 들어가며, 배경에 말줄임표와 O POP! 문자 그래픽이 깔린 흑백의 간결한 프로젝트 아카이브이자 참여자 모집 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#666;--line:#ddd;--cue:#d4d4d4;--red:var(--ink)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#f2f2f2;--soft:#9a9a9a;--line:#333;--cue:#3a3a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gothic A1","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;font-weight:400}
+.px{display:inline-block;color:var(--ink);line-height:1;font-weight:700;letter-spacing:.2em}
+.px svg{display:block;overflow:visible}
+.px svg path{fill:none;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:3}
+.px svg .k{stroke:var(--ink)}.px svg .h{stroke:var(--bg)}.px svg .dr{fill:var(--ink);stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scrib{display:block;width:100%;overflow:visible;pointer-events:none}
+#field{position:absolute;z-index:0;top:0;right:0;left:min(660px,100%);bottom:0;pointer-events:none;overflow:hidden}
+#field svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#field svg path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+#field svg .f{fill:var(--ink);stroke:none}
+#field .px svg .h{stroke:var(--bg)}#field .px svg .dr{fill:var(--ink);stroke:none}
+#field .px{position:absolute;margin:0}
+#dust{position:absolute;z-index:0;inset:0;pointer-events:none;overflow:hidden}
+#dust svg{position:absolute;inset:0;width:100%;height:100%}
+#dust .f{fill:var(--ink)}#dust path{fill:none;stroke:var(--ink);stroke-linecap:round}
+main>section,main>footer,main>.divider-s{position:relative;z-index:1}
+@media(max-width:900px){#field{left:0;opacity:.22;z-index:0}}
+.scrib path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.scrib .fill{fill:var(--ink);stroke:none}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);border:0;font:700 14px "Gothic A1";text-decoration:none}
+.pill.red{background:var(--ink);color:var(--bg)}
+.pill.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+/* ---- menu bar: original size ---- */
+.bw{width:44px;height:44px;margin-left:4px;border:0;background:none;display:grid;place-items:center}
+.bw span{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+/* ---- background cue sheet ---- */
+.cue{position:fixed;z-index:0;inset:72px clamp(8px,3vw,40px) auto clamp(8px,3vw,40px);margin:0;font:14px/1.9 "Nanum Gothic Coding",ui-monospace,monospace;color:var(--cue);pointer-events:none;user-select:none;white-space:pre-wrap;word-break:break-all}
+main{position:relative;z-index:1}
+/* ---- everything else at ~50%, pulled to the top left ---- */
+main .wrap{max-width:640px;margin:0;padding:0 clamp(12px,2vw,20px)}
+main{font-size:12px;line-height:1.55}
+main .pill{min-height:32px;padding:0 12px;font-size:11px}
+.hero{padding:clamp(24px,4vw,55px) 0 clamp(20px,3vw,40px)!important}
+.hero .big{font-size:clamp(22px,4.5vw,60px)!important;margin-bottom:18px!important}
+.hero .acts{margin:0!important;gap:6px!important}
+#episodes,#about,#call{padding:clamp(28px,4vw,50px) 0!important}
+.viewer{padding:clamp(24px,3.5vw,42px) 0!important}
+.head{margin-bottom:16px!important;gap:10px!important}
+.head h2,#about h2,#call h2{font-size:clamp(14px,2.3vw,24px)!important}
+.chip{min-height:32px!important;padding:0 6px!important;font-size:12px!important}
+.eps{grid-template-columns:repeat(auto-fill,minmax(min(100%,105px),1fr))!important;gap:16px 11px!important}
+.ep{min-height:84px!important;padding:7px 0 3px!important;gap:3px!important}
+.ep .n{font-size:15px!important}
+.ep h3{font-size:12px!important}
+.ep .m{font-size:9.5px!important;gap:5px!important}
+.viewer .wrap,#about .wrap,#call .wrap{gap:clamp(12px,2.5vw,28px)!important}
+.viewer .big{font-size:clamp(32px,5vw,60px)!important}
+.viewer h3{font-size:clamp(14px,1.8vw,20px)!important;margin:10px 0 5px!important}
+.pager{margin-top:12px!important;gap:4px!important}
+.tabs{margin-bottom:11px!important}
+.tabs button{min-height:32px!important;padding:0 6px!important;font-size:11px!important}
+.panel{min-height:160px!important}
+.player{padding:9px!important}
+.player .row{gap:7px!important}
+.play{width:32px!important;height:32px!important;font-size:11px!important}
+.player canvas{height:35px!important;margin-top:7px!important}
+.trk{font-size:12px!important}.trk small{font-size:10px!important}
+.imgs{grid-template-columns:repeat(auto-fill,minmax(min(100%,85px),1fr))!important;gap:8px!important}
+.imgs figcaption{font-size:11px!important}
+.log{grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr))!important;gap:13px 15px!important}
+.log p{font-size:12px!important}
+.log .k{font-size:10px!important}
+.empty{font-size:12px!important;padding:15px 0!important}
+.modes{gap:15px!important;margin-top:0!important}
+.mode{padding-top:7px!important}
+.mode b{font-size:12px!important}.mode small{font-size:9.5px!important}
+#call .intro p{margin-top:14px!important;font-size:10px!important}
+form{gap:9px!important}
+label,legend{font-size:11px!important}
+input[type=text],input[type=email],textarea,select{min-height:30px!important;padding:5px 0!important;font-size:12px!important}
+textarea{min-height:60px!important}
+.picks{gap:4px!important}
+.picks label{min-height:30px!important;padding:0 9px!important;font-size:11px!important}
+.out{padding:9px!important}.out pre{font-size:11px!important}
+.two{gap:9px!important}
+footer{padding:20px 0 24px!important}
+footer .px{font-size:10px!important}footer p{font-size:10px!important}
+
+/* ---- type scale after jeromebel.fr: one small size, bold for headings ---- */
+body,main{font-size:11px!important;line-height:1.65!important}
+body,button,input,textarea,select,.pill,.chip,.tabs button,label,legend{font-family:Arial,"Helvetica Neue","Gothic A1",sans-serif!important}
+header .wrap{height:44px!important}
+.logo{font-size:16px!important;letter-spacing:.25em!important}
+nav a{font-size:11px!important;font-weight:700!important}
+nav a:not(.pill){padding:8px!important;color:var(--ink)!important}
+nav .pill{padding:0 10px!important}
+#episodes,#call{padding:24px 0!important}.viewer{padding:22px 0!important}.hero{padding:56px 0 40px!important}
+.imgs{grid-template-columns:repeat(auto-fill,minmax(min(100%,70px),1fr))!important}
+nav .pill,.bw{min-height:28px!important}
+.bw{width:32px!important;height:32px!important}.bw span{width:14px!important;height:14px!important}
+.hero .big{font-size:16px!important;letter-spacing:.25em!important;margin-bottom:12px!important}
+.head h2,#call h2{font-size:13px!important;letter-spacing:.25em!important;line-height:1.5!important}
+.viewer .big{font-size:16px!important;letter-spacing:.2em!important}
+.ep .n{font-size:11px!important;letter-spacing:.15em!important}
+.ep h3,.viewer h3,.trk{font-size:11px!important;font-weight:700!important}
+.ep .m,.ep .st,.log .k,.trk small,.imgs figcaption,.note,footer p,footer .px{font-size:10px!important}
+.log p,.out pre,.empty{font-size:11px!important}
+main .pill,.chip,.tabs button,label,legend,.picks label{font-size:11px!important}
+main .pill{min-height:26px!important;padding:0 10px!important}
+.chip,.tabs button{min-height:26px!important}
+input[type=text],input[type=email],textarea,select{font-size:11px!important;min-height:26px!important}
+.ep{min-height:60px!important}
+.cue{font-size:11px!important;line-height:1.8!important;top:44px!important;left:0!important;right:0!important;bottom:0!important;overflow:hidden;padding:6px clamp(8px,1.5vw,16px);white-space:pre!important;word-break:normal!important}
+.cue .v{visibility:hidden}
+/* hand-drawn lettering sizes */
+.logo{font-size:18px!important}.hero .big{font-size:16px!important;font-weight:700;letter-spacing:.25em!important;margin-bottom:12px!important}.head h2,#call h2{font-size:13px!important;font-weight:700;letter-spacing:.2em!important}.viewer .big{font-size:32px!important}.ep .n{font-size:15px!important}footer .px{font-size:12px!important}
+.hero .left{position:relative}
+#ring{position:absolute;left:-10px;top:-50px;width:min(400px,94vw);height:200px;z-index:-1}
+.viewer,#call,footer{border:0!important}
+.divider-s{width:calc(100% - 32px);max-width:620px;margin:0 clamp(12px,2vw,20px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
+#gate[hidden]{display:none}
+#gate button{background:none;border:0;padding:12px;font-size:14px;line-height:1;color:var(--ink);cursor:pointer;border-radius:999px;min-width:44px;min-height:44px}
+#gate button:focus-visible{outline:2px solid var(--ink)}
+.calllink{margin:14px 0 0}.calllink a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.credit{position:relative;z-index:1;border-top:1px solid var(--line);background:var(--bg);padding:10px clamp(12px,2vw,20px);font-size:10px;line-height:1.6;color:var(--soft);text-align:center}
+.rule{border:0;border-top:1px solid var(--line);margin:0 clamp(12px,2vw,20px);max-width:620px;position:relative;z-index:1}
+</style>
+<div id="gate"><button type="button" id="enter" aria-label="CALL DUTY 들어가기">☎</button></div>
+<script>{if(/^#i\d{8}-/.test(location.hash))document.getElementById("gate").hidden=true;else document.documentElement.style.overflow="hidden"}</script>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.logo{font-size:14px;text-decoration:none;flex:none;letter-spacing:.4em}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;align-items:center}
+nav a{text-decoration:none;padding:10px 12px;font-size:14px;white-space:nowrap;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+nav .pill{min-height:36px;margin-left:6px}
+@media(max-width:560px){nav a:not(.pill){display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo px" href="#episodes" id="logo" title="대문으로">Call duty</a>
+    <nav>
+      <a href="#episodes">( 01—10 )</a>
+      <a class="pill red" href="#call">참여 신청</a>
+      <button class="bw" id="bw" type="button" aria-pressed="false" aria-label="흑백 전환"><span></span></button>
+    </nav>
+  </div>
+</header>
+<pre class="cue" id="cue" aria-hidden="true">…………………………………………</pre>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="spray-s" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="0.25" result="core"/>
+ <feGaussianBlur in="d" stdDeviation="0.9" result="halo"/>
+ <feComponentTransfer in="halo" result="haloA"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="2.2" result="wide"/>
+ <feComponentTransfer in="wide" result="wideA"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="2.6" numOctaves="1" seed="9" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -9.4" result="dots"/>
+ <feComposite in="wideA" in2="dots" operator="in" result="spk"/>
+ <feMerge><feMergeNode in="spk"/><feMergeNode in="haloA"/><feMergeNode in="core"/></feMerge>
+</filter>
+<filter id="spray-m" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="0.4" result="core"/>
+ <feGaussianBlur in="d" stdDeviation="1.8" result="halo"/>
+ <feComponentTransfer in="halo" result="haloA"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="4.5" result="wide"/>
+ <feComponentTransfer in="wide" result="wideA"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="9" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -9.4" result="dots"/>
+ <feComposite in="wideA" in2="dots" operator="in" result="spk"/>
+ <feMerge><feMergeNode in="spk"/><feMergeNode in="haloA"/><feMergeNode in="core"/></feMerge>
+</filter>
+<filter id="spray-l" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="0.6" result="core"/>
+ <feGaussianBlur in="d" stdDeviation="3" result="halo"/>
+ <feComponentTransfer in="halo" result="haloA"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="8" result="wide"/>
+ <feComponentTransfer in="wide" result="wideA"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -9.4" result="dots"/>
+ <feComposite in="wideA" in2="dots" operator="in" result="spk"/>
+ <feMerge><feMergeNode in="spk"/><feMergeNode in="haloA"/><feMergeNode in="core"/></feMerge>
+</filter>
+<filter id="spray-xl" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="4" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation="1.1" result="core"/>
+ <feGaussianBlur in="d" stdDeviation="6" result="halo"/>
+ <feComponentTransfer in="halo" result="haloA"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+ <feGaussianBlur in="d" stdDeviation="16" result="wide"/>
+ <feComponentTransfer in="wide" result="wideA"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+ <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="1" seed="9" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 -9.4" result="dots"/>
+ <feComposite in="wideA" in2="dots" operator="in" result="spk"/>
+ <feMerge><feMergeNode in="spk"/><feMergeNode in="haloA"/><feMergeNode in="core"/></feMerge>
+</filter>
+</defs></svg>
+
+<style>
+.hero{position:relative;padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px)}
+.hero .big{font-size:clamp(40px,9vw,120px);letter-spacing:.3em;margin-bottom:36px}
+.hero .left{display:block}
+.hero .left p{font-size:clamp(18px,2.2vw,22px);line-height:1.6;max-width:32em;margin:0}
+.hero .left p em{font-style:normal}
+</style>
+
+<style>
+#episodes{position:relative}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}
+.tools{display:flex;gap:6px;align-items:center}
+.tools input{width:120px;min-height:26px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:0 10px;font-size:11px}
+.tools button{min-height:26px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:0 10px;font-size:11px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}
+.col+.col{border-left:1px solid var(--line)}
+.col h4{display:flex;justify-content:space-between;margin:0;padding:4px 6px;border-bottom:1px solid var(--line);font-size:11px}
+.col h4 span{color:var(--soft);font-weight:400}
+.col ul{list-style:none;margin:0;padding:0;height:132px;overflow:auto}
+.col button{width:100%;display:flex;justify-content:space-between;gap:6px;padding:2px 6px;min-height:22px;background:none;border:0;text-align:left;font-size:11px}
+.col button span{color:var(--soft)}
+.col button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.col button[aria-pressed=true] span{color:var(--bg)}
+@media(max-width:520px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(3){border-left:0}.col:nth-child(n+3){border-top:1px solid var(--line)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:18px 12px;margin-top:18px}
+.tile{background:none;border:0;padding:0;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
+.th .tx{padding-bottom:26px!important;mask-image:linear-gradient(#000 70%,transparent 88%);-webkit-mask-image:linear-gradient(#000 70%,transparent 88%)}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line);display:grid;place-items:center}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th .tx{align-self:start;padding:9px;font-size:10px;line-height:1.45;text-align:left;white-space:pre-line;overflow:hidden;max-height:100%}
+.th .play0{font-size:30px;color:var(--ink)}
+.th svg{width:76%;height:46%}
+.th svg rect{fill:var(--ink)}
+.th .bar{position:absolute;left:6px;right:6px;bottom:6px;height:9px;border-radius:5px;border:1px solid var(--bg);background:repeating-linear-gradient(90deg,var(--ink) 0 2px,var(--soft) 2px 4px);opacity:.75}
+.tile:hover .th{outline:2px solid var(--ink)}
+.tile b{display:block;font-size:11px;margin-top:6px;line-height:1.3}
+.tile small{display:block;color:var(--soft);font-size:10px}
+.status{margin-top:22px;padding-top:6px;border-top:1px solid var(--line);font-size:10px;color:var(--soft);text-align:center}
+/* archive area: 40% larger */
+#episodes{padding-top:28px!important}
+#episodes .wrap{max-width:896px!important}
+.wide .head h2{font-size:15px!important}
+.wide .tools input{width:168px;min-height:36px;font-size:13px!important}
+.wide .tools button{min-height:36px;font-size:13px!important;padding:0 14px}
+.wide .col h4{font-size:13px;padding:6px 8px}
+.wide .col ul{height:185px}
+.wide .col button{font-size:13px!important;min-height:30px!important;padding:3px 8px}
+.wide .tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,146px),1fr))!important;gap:25px 17px!important;margin-top:25px!important}
+.wide .th{border-radius:17px}
+.wide .th .tx{font-size:13px;padding:12px}
+.wide .th .bar{height:12px;left:8px;right:8px;bottom:8px}
+.wide .tile b{font-size:14px;margin-top:8px}
+.wide .tile small{font-size:12px}
+.wide .status{font-size:12px;margin-top:30px}
+.sheet{position:fixed;z-index:50;inset:44px 0 0 0;background:var(--bg);overflow:auto;padding:24px 0 60px}
+.sheet[hidden]{display:none}
+.sheet .bar2{display:flex;gap:6px;align-items:center;margin-bottom:22px}
+.sheet .bar2 .x{margin-left:auto}
+#sNo{font-size:16px!important;font-weight:700;letter-spacing:.15em}
+footer .fl{font-size:11px;font-weight:700;letter-spacing:.25em}
+.sheet .meta{font-size:11px;color:var(--soft);margin:10px 0 4px}
+.sheet h3{font-size:14px;margin:0 0 16px}
+.sheet .media img,.sheet .media video{max-width:100%;max-height:70vh;display:block}
+.sheet .media audio{width:100%}
+.sheet .media .tx a{overflow-wrap:anywhere}
+.sheet .media .tx{white-space:pre-line;font-size:13px;line-height:1.8;max-width:34em}
+.sheet .media .none{width:100%;aspect-ratio:3/2;background:var(--line);border-radius:12px}
+.sheet .lk{margin-top:16px;font-size:12px;overflow-wrap:anywhere}
+.sheet .note{margin-top:14px;font-size:11px;color:var(--soft);white-space:pre-line}
+</style>
+<section id="episodes" class="wide">
+  <div class="wrap">
+    <div class="head">
+      <h2>01—10</h2>
+      <div class="tools"><input id="find" type="search" aria-label="찾기" placeholder="find"><button id="sort" type="button">date ↓</button></div>
+    </div>
+    <div class="cols" id="cols"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="status" id="status"></div>
+  </div>
+</section>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="자료 보기">
+  <div class="wrap">
+    <div class="bar2">
+      <button class="pill ghost" id="prev" type="button">prev</button>
+      <button class="pill" id="next" type="button">next</button>
+      <button class="pill ghost x" id="close" type="button">close</button>
+    </div>
+    <div class="big" id="sNo">01</div>
+    <div class="meta" id="sMeta"></div>
+    <h3 id="sTitle"></h3>
+    <div class="media" id="sMedia"></div>
+    <div class="note" id="sNote"></div>
+  </div>
+</div>
+
+<style>
+#call{position:relative;border-top:1px solid var(--line);padding:clamp(56px,8vw,100px) 0}
+#call .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+#call h2{font-size:clamp(28px,4.6vw,48px);line-height:1.25}
+#call .intro p{font:400 clamp(17px,2vw,19px)/1.65 "Gothic A1";margin:26px 0 0;max-width:20em}
+#call ol{padding-left:1.3em;margin:24px 0 0;font:17px/1.6 "Gothic A1";color:var(--soft)}
+form{display:grid;gap:18px}
+label{font-size:14px;display:grid;gap:6px;color:var(--soft)}
+input[type=text],input[type=email],textarea,select{width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:none;color:var(--ink);font:400 18px "Gothic A1"}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom-color:var(--ink)}
+select option{background:var(--bg);color:var(--ink);font:16px "Gothic A1"}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:14px;color:var(--soft);margin-bottom:10px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;color:var(--ink);font:600 15px "Gothic A1"}
+.picks input{accent-color:var(--ink);width:16px;height:16px}
+.picks label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.out{display:none;border:1px solid var(--line);padding:18px}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.6 "Gothic A1";margin:10px 0}
+.out .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
+@media(max-width:820px){#call .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<hr class="rule">
+<section id="call">
+  <div class="wrap">
+    <div class="intro">
+      <h2>CALL</h2>
+    </div>
+    <p class="calllink"><a id="callLink" class="pill" href="#call" aria-disabled="true">( )</a></p>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0 48px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer .px{font-size:18px}
+footer p{margin:0;color:var(--soft);font-size:13px}
+</style>
+<hr class="rule">
+<footer>
+  <div class="wrap">
+    <span class="fl">CALL DUTY</span>
+    <p>sound · image · text archive — 01–10 · 2026–2027</p>
+    <a class="pill ghost" href="#episodes">맨 위로</a>
+  </div>
+</footer>
+<div class="credit">&lt;Call Duty(2026)&gt;은 문화체육관광부와 한국문화예술위원회, 경기문화재단의 K-Art 청년창작자 지원사업에 선정되어 지원받은 사업입니다.</div>
+</main>
+
+<script>
+{
+/* archive.json 을 읽지 못할 때 쓰는 예비 자료 */
+const SAMPLE={"call": "https://forms.gle/5puJFohW2bVwsG8Q7", "names": {"01": "여보세요", "02": "오, 당신이여", "03": "대답 없는 이름", "04": "구술의 리듬", "05": "고백 부스", "06": "스포큰 워드", "07": "합창하는 호명", "08": "당직", "09": "응답하는 몸", "10": "마지막 통화"}, "items": [{"date": "2026-12-04", "no": "01", "type": "text", "title": "번역 — 맥스 손더스, ‘초자연적 장치’: 포드 매덕스 포드의 언캐니한 텔레포에틱스", "text": "Max Saunders, ‘“Supernatural Paraphernalia”: Ford Madox Ford’s Uncanny Telepoetics’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 6장, pp. 116–130.\n\n포드 매덕스 포드의 『콜(A Call)』(1909–10)을 읽는 글. A Call은 전화 ‘통화’이자 부름·소명.\n\n“전화술(telephonics)은 순간이동(teleportation)이다.”\n“전화는 타자를 내면화한다.”\n“소설 역시 ‘콜’이다. 소통이면서, 호소이고, 소환이고, 도전이며, 저 너머에서 오는 목소리다.”", "file": "", "link": "https://pure-oai.bham.ac.uk/ws/portalfiles/portal/322053354/SaundersM2026SupernaturalChpt6.pdf", "note": "원문 PDF (CC BY-NC)"}, {"date": "2026-12-09", "no": "01", "type": "text", "title": "번역 — 필립 레너드, 17장 ‘휴대전화(Cell Phone)’", "text": "Philip Leonard, ‘Cell Phone’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 17장, pp. 307–323.", "file": "", "link": "https://claude.ai/artifact/Bx8bBz5s3jjePGTQFgZ4oE", "note": "참고용 번역"}, {"date": "2026-12-09", "no": "01", "type": "text", "title": "tele-", "text": "telephone의 tele-\n그리스어 τῆλε(tēle), ‘멀리’.\ntele + phone(φωνή, 소리·목소리): 멀리서 오는 목소리.", "file": "", "link": "", "note": "구글 서치"}, {"date": "2026-12-09", "no": "01", "type": "text", "title": "Blake Smith, ‘Ronell and Barthes on love and phones’", "text": "아비탈 로넬(『The Telephone Book』)과 롤랑 바르트를 함께 읽는, 사랑과 전화에 관한 에세이.", "file": "", "link": "https://blakeesmith.substack.com/p/ronell-and-barthes-on-love-and-phones", "note": ""}, {"date": "2026-12-15", "no": "05", "type": "text", "title": "번역 — 타인 데일 섬너, 12장 ‘청자를 찾아서: 20세기 서정시의 전화’", "text": "Tyne Daile Sumner, ‘Looking for a Listener’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 12장, pp. 221–237.", "file": "", "link": "https://claude.ai/artifact/6soVHdYHpLxMECjmGP7xzw", "note": "참고용 번역"}, {"date": "2026-12-20", "no": "01", "type": "text", "title": "Sylvia Plath, ‘Words heard, by accident, over the phone’", "text": "Sylvia Plath, “Words heard, by accident, over the phone” (1962년 7월 11일 작). The Collected Poems, ed. Ted Hughes (Harper & Row, 1981).\n\n같은 전화 사건이 울리는 시: “The Fearful”, “Daddy”.\nDavid Trinidad, ‘Collecting Sylvia Plath’ (Poetry Foundation): https://www.poetryfoundation.org/harriet-books/2014/06/collecting-sylvia-plath", "file": "", "link": "https://www.poetryverse.com/sylvia-plath-poems/words-heard-by-accident-over-phone", "note": "시 전문은 링크로만"}, {"date": "2026-12-20", "no": "01", "type": "text", "title": "Sylvia Plath, ‘Daddy’", "text": "Sylvia Plath, “Daddy” (1962년 10월 12일 작). Ariel (1965) 수록, The Collected Poems (1981).\n“The black telephone’s off at the root”", "file": "", "link": "https://poets.org/poem/daddy", "note": "시 전문은 링크로만"}, {"date": "2026-12-20", "no": "01", "type": "text", "title": "Jean Cocteau, La Voix humaine (인간의 목소리)", "text": "Jean Cocteau, La Voix humaine. 1928년 작, 1930년 코메디프랑세즈 초연.\n한 여자가 무대에 홀로, 떠나는 연인과 한 시간 가까이 전화로 말하는 모노드라마.\n영역: The Human Voice. 풀랑크의 오페라(1958)로도 만들어짐.\n\nBnF 서지: https://data.bnf.fr/12295659/jean_cocteau_la_voix_humaine/", "file": "", "link": "https://en.wikipedia.org/wiki/The_Human_Voice", "note": ""}, {"date": "2026-12-20", "no": "01", "type": "text", "title": "Avital Ronell, The Telephone Book", "text": "Avital Ronell, The Telephone Book: Technology, Schizophrenia, Electric Speech (Lincoln: University of Nebraska Press, 1989).\n손더스의 6장 주(30)와 블레이크 스미스의 에세이가 함께 가리키는 책.", "file": "", "link": "https://dc2.philarchive.org/rec/RONTTB-2", "note": ""}, {"date": "2026-12-20", "no": "06", "type": "video", "title": "Taylor Mali, ‘What Teachers Make’", "text": "Taylor Mali, “What Teachers Make” — 스포큰 워드 공연, Bowery Poetry Club (2005년 11월), 약 3분.\n“Those who can’t do, teach”라는 말에 교사였던 시인이 답하는 시.\n\nYouTube: https://www.youtube.com/watch?v=RxsOVK4syxU\n책: What Teachers Make: In Praise of the Greatest Job in the World (Putnam, 2012)", "file": "", "link": "https://www.ted.com/talks/taylor_mali_what_teachers_make", "note": "영상은 링크로만"}, {"date": "2026-12-20", "no": "02", "type": "text", "title": "Giorgio Agamben, 『아우슈비츠의 남은 자들』", "text": "Giorgio Agamben, Quel che resta di Auschwitz: L’archivio e il testimone (Homo sacer III), Torino: Bollati Boringhieri, 1998.\n영역: Remnants of Auschwitz: The Witness and the Archive, trans. Daniel Heller-Roazen, New York: Zone Books, 1999.\n\n증언에 대한 끝없는 주석. 증언의 한가운데에는 빈자리가 있다: 살아남은 이는 증언할 수 없는 것을 증언한다.\n‘완전한 증인’은 말할 수 없는 자(Muselmann)이고, 살아남은 이는 그를 대신해 말한다.\n\nInternet Archive: https://archive.org/details/remnantsofauschw0000agam\nPhilPapers: https://philpapers.org/rec/HELROA", "file": "", "link": "https://press.princeton.edu/books/paperback/9781890951177/remnants-of-auschwitz", "note": ""}, {"date": "2026-12-20", "no": "03", "type": "video", "title": "Hedwig and the Angry Inch, ‘Midnight Radio’", "text": "Stephen Trask 작사·작곡, Hedwig and the Angry Inch (John Cameron Mitchell, 1998 무대 / 2001 영화)의 마지막 곡.\n곡 후반, 앞서 노래한 여성 로커들의 이름을 하나씩 불러 세우는 대목.", "file": "", "link": "https://www.shazam.com/song/886425890/midnight-radio", "note": ""}]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- hand-drawn lettering (made for this page) ---------- */
+const G={
+A:[[[0,6],[2,0],[4,6]],[[.8,3.9],[3.3,3.7]]],
+C:[[[4,1],[3,0],[1,.1],[0,1.6],[0,4.5],[1,6],[3,6],[4,5]]],
+D:[[[0,0],[0,6],[2,6],[4,4.4],[4,1.6],[2,0],[0,0]]],
+E:[[[4,0],[0,0],[0,6],[4,6]],[[0,3],[3,3]]],
+F:[[[4,0],[0,0],[0,6]],[[0,3],[3,3]]],
+I:[[[0,0],[0,6]]],
+L:[[[0,0],[0,6],[4,6]]],
+N:[[[0,6],[0,0],[4,6],[4,0]]],
+O:[[[2,0],[.3,1],[0,3],[.3,5],[2,6],[3.7,5],[4,3],[3.7,1],[2.2,.1]]],
+P:[[[0,6],[0,0],[3,0],[4,1],[4,2.2],[3,3.2],[0,3.2]]],
+R:[[[0,6],[0,0],[3,0],[4,1],[4,2.2],[3,3.2],[0,3.2]],[[2,3.2],[4,6]]],
+S:[[[4,1],[3,0],[1,0],[0,1],[0,2],[1,3],[3,3],[4,4],[4,5],[3,6],[1,6],[0,5]]],
+T:[[[0,0],[4,0]],[[2,0],[2,6]]],
+U:[[[0,0],[0,4.5],[1,6],[3,6],[4,4.5],[4,0]]],
+V:[[[0,0],[2,6],[4,0]]],
+Y:[[[0,0],[2,3],[4,0]],[[2,3],[2,6]]],
+"0":[[[2,0],[.4,1],[0,3],[.4,5],[2,6],[3.6,5],[4,3],[3.6,1],[2.2,.1]]],
+"1":[[[.8,1.2],[2,0],[2,6]]],
+"2":[[[0,1],[1,0],[3,0],[4,1],[4,2],[0,6],[4,6]]],
+"3":[[[0,.6],[1,0],[3,0],[4,1],[4,2],[3,3],[1.6,3]],[[3,3],[4,4],[4,5],[3,6],[1,6],[0,5.4]]],
+"4":[[[3,6],[3,0],[0,4],[4,4]]],
+"5":[[[4,0],[.5,0],[0,3],[2.5,2.6],[4,3.6],[4,5],[3,6],[1,6],[0,5.3]]],
+"6":[[[3.5,0],[1,1],[0,3.5],[0,5],[1,6],[3,6],[4,5],[4,4],[3,3],[1,3],[0,4]]],
+"7":[[[0,0],[4,0],[1.5,6]]],
+"8":[[[2,3],[.5,2.2],[.5,.8],[2,0],[3.5,.8],[3.5,2.2],[2,3],[0,4.2],[.3,5.5],[2,6],[3.7,5.5],[4,4.2],[2,3]]],
+"9":[[[4,2.5],[3,3],[1,3],[0,2],[0,1],[1,0],[3,0],[4,1],[4,3],[3.5,6]]],
+"—":[[[0,3],[4,3.1]]],"!":[[[2,0],[2,4.1]],[[2,5.5],[2.05,5.9]]],"?":[[[0,1],[1,0],[3,0],[4,1],[4,2],[2,3.4],[2,4.3]],[[2,5.5],[2.05,5.9]]],"-":[[[0,3],[3,3]]]
+};
+const W=c=>c==="!"?2.6:c==="I"?0:c==="1"?2:c===" "?2.4:4;
+function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>((h=Math.imul(h^(h>>>15),2246822507),h^=h>>>13,(h>>>0)/4294967296))}
+function smooth(p){ // catmull-rom → bezier
+  let d=`M${p[0][0].toFixed(2)} ${p[0][1].toFixed(2)}`;
+  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+    d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(2)} ${(b[1]+(c[1]-a[1])/6).toFixed(2)} ${(c[0]-(e[0]-b[0])/6).toFixed(2)} ${(c[1]-(e[1]-b[1])/6).toFixed(2)} ${c[0].toFixed(2)} ${c[1].toFixed(2)}`}
+  return d}
+function hand(el){
+  const txt=(el.dataset.t??=el.textContent.trim()),up=txt.toUpperCase();
+  const f=parseFloat(getComputedStyle(el).fontSize)||16,u=f/6,gap=1.5,r=rng(txt+f);
+  const big=f>=24,hollow=(el.classList.contains("big")&&el.tagName==="H1")||"hollow" in el.dataset;
+  let x=0,d="",drips="";
+  for(const ch of up){const g=G[ch];
+    if(g)for(const st of g){
+      // angular, overshooting, jittery strokes like a can held at arm's length
+      const p=st.map(([a,b])=>[(x+a+(r()-.5)*.5)*u,(b+(r()-.5)*.55)*u]);
+      const a0=p[0],a1=p[1],z0=p[p.length-1],z1=p[p.length-2],o=.18+r()*.2;
+      p[0]=[a0[0]+(a0[0]-a1[0])*o,a0[1]+(a0[1]-a1[1])*o];
+      p[p.length-1]=[z0[0]+(z0[0]-z1[0])*o,z0[1]+(z0[1]-z1[1])*o];
+      d+="M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");
+      if(big){for(const q of p)if(q[1]>4.6*u&&r()<.28){const L=u*(1.2+r()*3.5),w=Math.max(1,f*.03);
+        drips+=`<path class="dr" d="M${(q[0]-w).toFixed(1)} ${q[1].toFixed(1)}L${(q[0]+w).toFixed(1)} ${q[1].toFixed(1)}L${(q[0]+w*.6).toFixed(1)} ${(q[1]+L).toFixed(1)}A${w*1.3} ${w*1.3} 0 1 1 ${(q[0]-w*.6).toFixed(1)} ${(q[1]+L).toFixed(1)}Z"/>`}}
+    }
+    x+=W(ch)+gap}
+  const w=Math.max(1,(x-gap)*u),sw=Math.max(1.6,f*(hollow?.2:.15)),pad=sw*2+(big?u*3:0);
+  const fk=f<16?"s":f<26?"m":f<90?"l":"xl";
+  const inner=hollow?`<path class="h" d="${d}" stroke-width="${(sw*(f>=90?.58:.45)).toFixed(2)}"/>`:"";
+  el.innerHTML=`<span class="sr">${esc(txt)}</span><svg aria-hidden="true" viewBox="${-sw*2} ${-sw*2} ${w+sw*4} ${6*u+pad}" style="width:${(w+sw*4).toFixed(1)}px;height:${(6*u+pad).toFixed(1)}px;margin:${(-sw*2).toFixed(1)}px 0 ${(-(pad-sw*2)).toFixed(1)}px ${(-sw*2).toFixed(1)}px"><g filter="url(#spray-${fk})"><path class="k" d="${d}" stroke-width="${sw.toFixed(2)}"/>${inner}${drips}</g></svg>`;
+}
+const handAll=(root=document)=>root.querySelectorAll(".logo.px").forEach(hand);
+/* loopy pencil scribbles, after the drawing */
+function scrib(svg){
+  const w=svg.clientWidth||300,kind=svg.dataset.kind,r=rng(kind+w);let out="",h;
+  const line=(p)=>"M"+p.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L");
+  if(kind==="ring"){
+    // heavy sprayed loop around the title, a few uneven turns
+    h=svg.clientHeight||170;let p=[],ph=r()*6,rr=12;
+    for(let i=0;i<=150;i++){const t=i/150,a=t*Math.PI*2.15-Math.PI*.6;ph+=.35+r()*.45;rr=Math.max(6,Math.min(20,rr+(r()-.5)*4));
+      p.push([w/2+w*.44*Math.cos(a)+rr*Math.cos(ph),h/2+h*.38*Math.sin(a)+rr*Math.sin(ph)])}
+    out=`<g filter="url(#spray-m)"><path d="${smooth(p)}" stroke-width="3.6"/></g>`;
+  }else{
+    // sprayed horizontal band ending in a bracket and = bars
+    h=46;const end=w-46,p1=[],p2=[];
+    for(let i=0;i<=24;i++){const t=i/24,x=8+t*(end-8);p1.push([x,15+Math.sin(t*5+r())*2.5+(r()-.5)*3]);p2.push([x,30+Math.sin(t*4+r()*2)*2+(r()-.5)*3])}
+    out=`<g filter="url(#spray-l)" opacity=".32"><path d="${smooth(p1)}" stroke-width="12"/><path d="${smooth(p2)}" stroke-width="9"/></g>`+
+        `<g filter="url(#spray-m)"><path d="${line([[end+2,4],[end,42]])}" stroke-width="3.2"/><path d="${line([[end+10,17],[w-6,16]])}" stroke-width="4.5"/><path d="${line([[end+10,28],[w-6,28.5]])}" stroke-width="4.5"/></g>`;
+  }
+  svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.style.height=h+"px";svg.innerHTML=out;
+}
+const scribAll=()=>document.querySelectorAll(".scrib").forEach(scrib);
+/* ---------- faint overspray across the whole page ---------- */
+function dustAll(){const box=$("dust"),w=box.clientWidth,h=box.clientHeight;if(w<20||h<20)return;
+  const r=rng("dust"+Math.round(w/60)+Math.round(h/300));let a="",b="";
+  const n=Math.round(w*h/2600);
+  for(let i=0;i<n;i++){const x=r()*w,y=r()*h,q=r();a+=`<circle class="f" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q<.92?.3+r()*.7:1.2+r()*1.8).toFixed(2)}" opacity="${(.12+r()*.35).toFixed(2)}"/>`}
+  for(let i=0;i<Math.round(h/90);i++){const x=r()*w,y=r()*h,L=6+r()*30,an=(r()-.5)*Math.PI;b+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(an)*L).toFixed(1)} ${(Math.sin(an)*L).toFixed(1)}" stroke-width="${(.4+r()*.9).toFixed(2)}" opacity="${(.2+r()*.35).toFixed(2)}"/>`}
+  $("dustSvg").setAttribute("viewBox",`0 0 ${w} ${h}`);$("dustSvg").innerHTML=`<g>${a}</g><g filter="url(#spray-s)">${b}</g>`;
+}
+/* ---------- margins: sprayed field in the empty space ---------- */
+function field(){
+  const box=$("field"),svg=$("fieldSvg"),W0=box.clientWidth,H=box.clientHeight;
+  box.querySelectorAll(".px").forEach(n=>n.remove());
+  if(W0<40||H<40){svg.innerHTML="";return}
+  const r=rng("field"+Math.round(W0/50)+Math.round(H/200)),sm=smooth,P=q=>q.map(v=>v.toFixed(1)).join(" ");
+  const pl=p=>"M"+p.map(P).join("L");
+  let g="";const lay=[];
+  const word=(t,size,x,y,hol)=>{const e=document.createElement("span");e.className="px";e.dataset.t=t;if(hol)e.dataset.hollow="";
+    e.style.fontSize=size+"px";e.style.left=x+"px";e.style.top=y+"px";e.style.letterSpacing="0";box.appendChild(e);lay.push(e)};
+  const band=(y,len,x0)=>{const p1=[],p2=[];for(let i=0;i<=18;i++){const t=i/18,x=x0+t*len;
+      p1.push([x,y+Math.sin(t*4+r()*2)*6+(r()-.5)*8]);p2.push([x,y+38+Math.sin(t*3+r())*5+(r()-.5)*8])}
+    const e=x0+len;
+    g+=`<g filter="url(#spray-xl)" opacity=".3"><path d="${sm(p1)}" stroke-width="34"/><path d="${sm(p2)}" stroke-width="26"/></g>`+
+       `<g filter="url(#spray-l)"><path d="${pl([[e+4,y-26],[e,y+64]])}" stroke-width="5"/><path d="${pl([[e+20,y+8],[e+70,y+6]])}" stroke-width="10"/><path d="${pl([[e+20,y+30],[e+70,y+31]])}" stroke-width="10"/><path d="${pl([[e+70,y-2],[e+72,y+40]])}" stroke-width="4"/></g>`};
+  const cloud=(cx,cy,s)=>{let b="";for(let i=0;i<7;i++){const a=i/7*Math.PI*2;b+=`<circle class="f" cx="${(cx+Math.cos(a)*s*.5).toFixed(1)}" cy="${(cy+Math.sin(a)*s*.28).toFixed(1)}" r="${(s*(.22+r()*.12)).toFixed(1)}"/>`}
+    let dr="";for(let i=0;i<5;i++){const x=cx-s*.5+r()*s,L=s*(.4+r()*.9);dr+=`<path d="M${x.toFixed(1)} ${cy+s*.15}L${(x+(r()-.5)*3).toFixed(1)} ${(cy+s*.15+L).toFixed(1)}" stroke-width="${(1.2+r()*1.6).toFixed(1)}"/>`}
+    g+=`<g filter="url(#spray-xl)" opacity=".18">${b}</g><g filter="url(#spray-m)" opacity=".35">${dr}</g>`};
+  const beads=(cx,cy,R1)=>{let b="",n=18;for(let i=0;i<n;i++){const t=i/n*Math.PI*2,hx=16*Math.sin(t)**3,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+      b+=`<circle class="f" cx="${(cx+hx*R1/16).toFixed(1)}" cy="${(cy+hy*R1/16).toFixed(1)}" r="${(R1*.06+r()*R1*.03).toFixed(1)}"/>`}
+    let o=[];for(let i=0;i<=60;i++){const t=i/60*Math.PI*2;o.push([cx+16*Math.sin(t)**3*R1/14+(r()-.5)*4,cy-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*R1/14+(r()-.5)*4])}
+    g+=`<g filter="url(#spray-l)">${b}</g><path d="${sm(o)}" stroke-width="1.1" opacity=".8"/>`};
+  const snake=(x,y,s)=>{const p=[];for(let i=0;i<=26;i++){const t=i/26;p.push([x+Math.sin(t*9)*s*.18+t*s*.3,y+t*s])}
+    g+=`<g filter="url(#spray-xl)"><path d="${sm(p)}" stroke-width="${(s*.07).toFixed(1)}"/><circle class="f" cx="${(p[0][0]-s*.08).toFixed(1)}" cy="${(y-s*.04).toFixed(1)}" r="${(s*.06).toFixed(1)}"/><circle class="f" cx="${(p[0][0]+s*.1).toFixed(1)}" cy="${(y-s*.07).toFixed(1)}" r="${(s*.06).toFixed(1)}"/></g>`};
+  const blob=(x,y,s)=>{g+=`<g filter="url(#spray-xl)"><ellipse class="f" cx="${x}" cy="${y}" rx="${s}" ry="${s*.32}"/></g><g filter="url(#spray-xl)" opacity=".5"><path d="M${x-s*.6} ${y-s*.2}Q${x-s*.9} ${y-s*1.6} ${x-s*.4} ${y-s*2.6}" stroke-width="${s*.14}"/></g>`};
+  const thin=(a,b)=>{g+=`<path d="${sm([a,[(a[0]+b[0])/2+(r()-.5)*40,(a[1]+b[1])/2+(r()-.5)*40],b])}" stroke-width=".9" opacity=".7"/>`};
+  // noise touches: overspray dust, mist, smudges, scratches, drips
+  const dust=(x0,y0,w,h,n)=>{let a="",b="";for(let i=0;i<n;i++){const x=x0+r()*w,y=y0+r()*h,q=r();
+      const c=`<circle class="f" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q<.85?.4+r()*.9:1.4+r()*2.6).toFixed(2)}" opacity="${(.25+r()*.6).toFixed(2)}"/>`;
+      if(q<.9)a+=c;else b+=c}
+    g+=`<g>${a}</g><g filter="url(#spray-s)">${b}</g>`};
+  const mist=(cx,cy,s)=>{g+=`<g filter="url(#spray-xl)" opacity="${(.06+r()*.1).toFixed(2)}"><circle class="f" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(s*.5).toFixed(1)}"/><circle class="f" cx="${(cx+s*.35).toFixed(1)}" cy="${(cy+s*.15).toFixed(1)}" r="${(s*.32).toFixed(1)}"/></g>`};
+  const smudge=(x,y,s)=>{const a=(r()-.5)*.9,p=[];for(let i=0;i<=6;i++){const t=i/6;p.push([x+Math.cos(a)*s*t+(r()-.5)*10,y+Math.sin(a)*s*t+(r()-.5)*10])}
+    g+=`<g filter="url(#spray-xl)" opacity="${(.12+r()*.2).toFixed(2)}"><path d="${sm(p)}" stroke-width="${(10+r()*26).toFixed(1)}"/></g>`};
+  const scratch=(x0,y0,w,h,n)=>{let a="";for(let i=0;i<n;i++){const x=x0+r()*w,y=y0+r()*h,L=8+r()*46,an=(r()-.5)*Math.PI;
+      a+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(an)*L).toFixed(1)} ${(Math.sin(an)*L).toFixed(1)}" stroke-width="${(.5+r()*1.4).toFixed(2)}" opacity="${(.35+r()*.5).toFixed(2)}"/>`}
+    g+=`<g filter="url(#spray-s)">${a}</g>`};
+  const drips=(xa,xb,y,n)=>{let a="";for(let i=0;i<n;i++){const x=xa+r()*(xb-xa),L=20+r()*150,w=.8+r()*2.2;
+      a+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${((r()-.5)*4).toFixed(1)} ${L.toFixed(1)}" stroke-width="${w.toFixed(2)}" opacity="${(.3+r()*.5).toFixed(2)}"/><circle class="f" cx="${x.toFixed(1)}" cy="${(y+L).toFixed(1)}" r="${(w*1.1).toFixed(2)}" opacity=".7"/>`}
+    g+=`<g filter="url(#spray-m)">${a}</g>`};
+  const big=Math.min(260,Math.max(110,W0*.42));
+  for(let y0=40,k=0;k===0||y0+big*1.45+560<H;y0+=760,k++){
+    const L=W0*.12+r()*W0*.1;
+    mist(W0*(.2+r()*.3),y0+90,big*.7);mist(W0*(.6+r()*.25),y0+big*.9,big*.5);
+    dust(0,y0,W0,big*1.4,Math.round(W0*.9));
+    smudge(W0*(.1+r()*.3),y0+big*.5,big*.9);smudge(W0*(.45+r()*.3),y0+big*1.05,big*.6);
+    drips(W0*.1,W0*.9,y0+big*.25,9);
+    scratch(W0*.05,y0+big*.2,W0*.9,big*1.1,14);
+    band(y0+big*1.45+60,Math.max(80,W0*.58),L);
+    if(W0>260){cloud(W0*.78,y0+30,Math.min(120,W0*.18));beads(W0*.62,y0+big*1.45+260,Math.min(90,W0*.14))}
+    snake(W0*.12+r()*W0*.2,y0+big*1.45+190,Math.min(260,W0*.4));
+    blob(W0*.5,y0+big*1.45+520,Math.min(90,W0*.15));
+    thin([W0*.05,y0+big*1.2],[W0*.9,y0+700]);thin([W0*.85,y0+big*1.1],[W0*.25,y0+720]);
+    dust(0,y0+big*1.4,W0,760-big*1.4,Math.round(W0*1.1));
+    mist(W0*(.3+r()*.4),y0+big*1.45+400,big*.8);
+    scratch(W0*.05,y0+big*1.45+120,W0*.9,500,18);
+    drips(W0*.3,W0*.8,y0+big*1.45+100,6);
+  }
+  svg.setAttribute("viewBox",`0 0 ${W0} ${H}`);svg.innerHTML=g;
+  lay.forEach(hand);
+}
+
+
+const pad=n=>String(n).padStart(2,"0");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ellipses fill the empty space */
+function fillCue(){const c=$("cue"),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;
+  const m=document.createElement("span");m.textContent="…".repeat(40);c.textContent="";c.appendChild(m);
+  const cw=Math.max(3,m.getBoundingClientRect().width/40),lh=parseFloat(getComputedStyle(c).lineHeight)||19.8;
+  const cols=Math.ceil(w/cw)+1,rows=Math.ceil(h/lh)+1,r=rng("cue"+cols+"x"+rows);
+  // silences: places where the ellipses stop
+  const voids=[
+    (x,y)=>((x-.68)/.2)**2+((y-.42)/.24)**2<1+(r()-.5)*.35,          // a large hollow, right of centre
+    (x,y)=>((x-.2)/.07)**2+((y-.83)/.06)**2<1+(r()-.5)*.5,           // a small one, low left
+    (x,y)=>Math.abs(y-.66)<.022&&!(x>.44&&x<.5),                     // one quiet line across, broken once
+    (x,y)=>Math.abs(x-.37)<.006&&y>.12&&y<.58,                      // a thin vertical pause
+    (x,y)=>x>.86&&y>.74&&y<.9                                        // a corner held empty
+  ];
+  let out="";
+  for(let j=0;j<rows;j++){const y=j/rows;let run="",hid=false,line="";let skip=0;
+    for(let i=0;i<cols;i++){const x=i/cols;
+      if(skip<=0&&r()<.012)skip=2+Math.floor(r()*6);                 // short pauses, like breath
+      const v=skip-->0||voids.some(f=>f(x,y));
+      if(v!==hid){if(run)line+=hid?`<span class="v">${run}</span>`:run;run="";hid=v}
+      run+="…"}
+    line+=hid?`<span class="v">${run}</span>`:run;out+=line+"\n"}
+  c.innerHTML=out}
+fillCue();let cueT;addEventListener("resize",()=>{clearTimeout(cueT);cueT=setTimeout(fillCue,200)});
+/* gate */
+$("enter").onclick=()=>{$("gate").hidden=true;document.documentElement.style.overflow="";scrollTo(0,0)};
+$("logo").addEventListener("click",e=>{e.preventDefault();hide();$("gate").hidden=false;document.documentElement.style.overflow="hidden";scrollTo(0,0);$("enter").focus()});
+/* black / white */
+const root=document.documentElement,bw=$("bw");
+function setBW(d){root.dataset.theme=d?"dark":"light";bw.setAttribute("aria-pressed",d);try{localStorage.setItem("cd-bw",d?"1":"0")}catch(_){}
+}
+bw.onclick=()=>setBW(root.dataset.theme!=="dark");
+/* ---------- archive: items stacked by date ---------- */
+let ITEMS=[],NAMES={},view=[],cur=-1,desc=true;
+const sel={no:null,month:null,date:null,type:null};
+const TYPES={sound:"sound",image:"image",text:"text",video:"video"};
+const safe=u=>{u=String(u||"").trim();return /^(media\/|https:\/\/)/.test(u)&&!/["'<>\\]/.test(u)?u:""};
+const src=u=>u.startsWith("https://")?u:encodeURI(u);
+function apply(j){
+  NAMES=j&&j.names||{};setCall(j&&j.call);
+  ITEMS=(j&&Array.isArray(j.items)?j.items:[]).map((x,k)=>({
+    date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:"0000-00-00",
+    no:pad(parseInt(x.no,10)||0),type:TYPES[x.type]||"text",
+    title:String(x.title||""),text:String(x.text||""),note:String(x.note||""),file:safe(x.file),link:/^https:\/\/[^\s"'<>]+$/.test(x.link||"")?x.link:"",k}));
+  ITEMS.forEach(x=>x.id="i"+x.date.replace(/-/g,"")+"-"+x.no+"-"+x.k);
+  render();fromHash();
+}
+async function load(){
+  try{const r=await fetch("archive.json",{cache:"no-store"});if(!r.ok)throw 0;apply(await r.json())}
+  catch(_){apply(SAMPLE)}
+}
+const facet={no:x=>x.no,month:x=>x.date.slice(0,7),date:x=>x.date,type:x=>x.type};
+const LABEL={no:"No.",month:"Month",date:"Date",type:"Type"};
+function match(x,skip){
+  for(const k in sel)if(k!==skip&&sel[k]!==null&&facet[k](x)!==sel[k])return false;
+  const q=$("find").value.trim().toLowerCase();
+  if(q&&!(x.title+" "+x.text+" "+x.note+" "+(NAMES[x.no]||"")).toLowerCase().includes(q))return false;
+  return true;
+}
+function render(){
+  $("cols").innerHTML=Object.keys(facet).map(k=>{
+    const c={};ITEMS.filter(x=>match(x,k)).forEach(x=>{const v=facet[k](x);c[v]=(c[v]||0)+1});
+    let keys=Object.keys(c);
+    if(k==="no")keys=[...new Set([...keys,...Array.from({length:10},(_,i)=>pad(i+1))])].sort();
+    else if(k==="type")keys.sort();else keys.sort().reverse();
+    if(sel[k]!==null&&!keys.includes(sel[k]))keys.unshift(sel[k]);
+    return `<div class="col"><h4>${LABEL[k]}<span>${keys.length}</span></h4><ul>${keys.map(v=>
+      `<li><button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${sel[k]===v}">${esc(k==="no"&&NAMES[v]?v+" "+NAMES[v]:v)}<span>${c[v]||0}</span></button></li>`).join("")}</ul></div>`}).join("");
+  view=ITEMS.filter(x=>match(x)).sort((a,b)=>(a.date<b.date?-1:a.date>b.date?1:a.k-b.k)*(desc?-1:1));
+  $("tiles").innerHTML=view.map((x,i)=>`<button class="tile" type="button" data-i="${i}"><div class="th">${thumb(x)}<i class="bar"></i></div><b>${esc(x.title||NAMES[x.no]||x.no)}${x.link?" ↗":""}</b><small>${x.no} · ${x.date}</small></button>`).join("")||`<p class="empty">( )</p>`;
+  $("status").textContent=`${view.length} / ${ITEMS.length}`;
+}
+function wave(id){const r=rng(id);let b="";for(let i=0;i<24;i++){const h=8+r()*84;b+=`<rect x="${i*4.2}" y="${(100-h)/2}" width="2.2" height="${h}"/>`}return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`}
+function thumb(x){
+  if(x.type==="image"&&x.file)return `<img src="${esc(src(x.file))}" alt="" loading="lazy">`;
+  if(x.type==="video"&&x.file)return `<video src="${esc(src(x.file))}#t=0.5" muted preload="metadata"></video>`;
+  if(x.type==="video")return `<div class="play0" aria-hidden="true">▶</div>`;
+  if(x.type==="sound")return wave(x.id);
+  if(x.type==="text")return `<div class="tx">${esc(x.text.slice(0,140))}</div>`;
+  return "";
+}
+function show(i){
+  if(!view.length)return;cur=(i+view.length)%view.length;const x=view[cur];
+  $("sNo").textContent=x.no;
+  $("sMeta").textContent=`${x.date} · ${x.type}${NAMES[x.no]?" · "+NAMES[x.no]:""}`;
+  $("sTitle").textContent=x.title;
+  const f=x.file?esc(src(x.file)):"";
+  $("sMedia").innerHTML=x.type==="image"?(f?`<img src="${f}" alt="${esc(x.title)}">`:`<div class="none"></div>`)
+    :x.type==="video"?(f?`<video src="${f}" controls playsinline></video>`:"")+(x.text?`<div class="tx" style="margin-top:12px">${esc(x.text).replace(/https:\/\/[^\s<>"']+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</div>`:"")
+    :x.type==="sound"?(f?`<audio src="${f}" controls preload="none"></audio>`:"")+wave(x.id).replace("<svg",'<svg style="width:100%;height:60px;margin-top:10px"')
+    :`<div class="tx">${esc(x.text).replace(/https:\/\/[^\s<>"']+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</div>`;
+  $("sMedia").querySelectorAll("svg rect").forEach(r=>r.style.fill="var(--ink)");
+  if(x.type==="text"&&x.file)$("sMedia").insertAdjacentHTML("beforeend",`<p><a href="${f}">${esc(x.file.split("/").pop())}</a></p>`);
+  $("sNote").textContent=x.note;
+  if(x.link)$("sMedia").insertAdjacentHTML("beforeend",`<p class="lk"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.replace(/^https:\/\//,"").slice(0,60))} ↗</a></p>`);
+  $("sheet").hidden=false;document.body.style.overflow="hidden";
+  try{history.replaceState(null,"","#"+x.id)}catch(_){}
+}
+function hide(){if($("sheet").hidden)return;$("sheet").hidden=true;document.body.style.overflow="";$("sMedia").innerHTML="";
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
+function fromHash(){const id=location.hash.slice(1);if(!/^i\d{8}-\d\d-\d+$/.test(id))return;
+  let i=view.findIndex(x=>x.id===id);if(i<0){for(const k in sel)sel[k]=null;$("find").value="";render();i=view.findIndex(x=>x.id===id)}
+  if(i>=0)show(i)}
+$("cols").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k,v=b.dataset.v;sel[k]=sel[k]===v?null:v;render()});
+$("tiles").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i)});
+$("find").addEventListener("input",render);
+$("sort").onclick=()=>{desc=!desc;$("sort").textContent=desc?"date ↓":"date ↑";render()};
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);$("close").onclick=hide;
+addEventListener("keydown",e=>{if($("sheet").hidden)return;if(e.key==="Escape")hide();if(e.target.closest("input,textarea,select,audio,video"))return;if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+addEventListener("hashchange",fromHash);
+addEventListener("claude:export",e=>e.detail?.setRows?.("#tiles",view.map(x=>({"No.":x.no,"Date":x.date,"Type":x.type,"Title":x.title,"Text":x.text,"File":x.file,"Note":x.note,"Link":x.link}))));
+handAll();
+if(document.fonts)document.fonts.ready.then(()=>handAll());
+load();
+try{const v=localStorage.getItem("cd-bw");if(v!==null)setBW(v==="1")}catch(_){}
+
+/* call link (archive.json → "call") */
+function setCall(u){const a=$("callLink"),ok=/^https:\/\/[^\s"'<>]+$/.test(u||"");
+  if(ok){a.href=u;a.textContent="OPEN CALL ↗";a.removeAttribute("aria-disabled");a.target="_blank";a.rel="noopener"}
+  else{a.href="#call";a.textContent="( )";a.setAttribute("aria-disabled","true")}}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
