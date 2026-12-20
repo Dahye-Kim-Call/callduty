@@ -541,14 +541,16 @@ function fillCue(){const c=$("cue"),w=c.clientWidth||innerWidth,h=c.clientHeight
   // silences: places where the ellipses stop
   // a cell phone held in the silence: blank body, the screen still full of ellipses
   const rr=(px,py,cx,cy,w,h,rad)=>{const dx=Math.max(Math.abs(px-cx)-w/2+rad,0),dy=Math.max(Math.abs(py-cy)-h/2+rad,0);return Math.abs(px-cx)<=w/2&&Math.abs(py-cy)<=h/2&&dx*dx+dy*dy<=rad*rad};
-  const phone=(cx,cy,ph)=>{const pw=ph*.5,sw=pw*.7,sh=ph*.6,scy=cy-ph*.03;
-    return (px,py)=>{if(!rr(px,py,cx,cy,pw,ph,pw*.16))return false;
+  const phone=(cx,cy,ph)=>{const pw=ph*.5,sw=pw*.62,sh=ph*.56,scy=cy-ph*.03;
+    const f=(px,py)=>{if(!rr(px,py,cx,cy,pw,ph,pw*.18))return false;
       if(rr(px,py,cx,scy,sw,sh,pw*.04))return false;                                  // screen keeps its ellipses
-      if(Math.abs(px-cx)<pw*.16&&Math.abs(py-(cy-ph*.41))<lh*.7)return false;           // earpiece
-      if((px-cx)**2+(py-(cy+ph*.43))**2<(pw*.09)**2)return false;                       // home button
-      return true}};
-  const H=h,Wd=w,big=Math.min(H*.5,Wd*.55),small=Math.min(H*.2,Wd*.22);
-  const P1=phone(Wd*.7,H*.35,big),P2=phone(Wd*.18,H*.84,small);
+      if(Math.abs(px-cx)<pw*.18&&Math.abs(py-(cy-ph*.395))<lh*.8)return false;          // earpiece
+      if((px-cx)**2+(py-(cy+ph*.405))**2<(pw*.1)**2)return false;                       // home button
+      return true};f.box=(px,py)=>rr(px,py,cx,cy,pw+cw*2,ph+lh*2,0);return f};
+  // phones stand in the empty margin to the right of the archive
+  const H=h,Wd=w,m0=Math.min(940,Wd*.62),mw=Math.max(Wd-m0,Wd*.38),cx=m0+mw/2;
+  const big=Math.min(H*.64,mw*1.5),small=Math.min(H*.2,mw*.5);
+  const P1=phone(cx,H*.4,big),P2=phone(cx-big*.18,H*.87,small);
   const voids=[
     (x,y)=>P1(x*Wd,y*H),
     (x,y)=>P2(x*Wd,y*H),
@@ -559,7 +561,7 @@ function fillCue(){const c=$("cue"),w=c.clientWidth||innerWidth,h=c.clientHeight
   let out="";
   for(let j=0;j<rows;j++){const y=j/rows;let run="",hid=false,line="";let skip=0;
     for(let i=0;i<cols;i++){const x=i/cols;
-      if(skip<=0&&r()<.012&&!rr(i*cw,j*lh,Wd*.7,H*.35,big*.5,big,0)&&!rr(i*cw,j*lh,Wd*.18,H*.84,small*.5,small,0))skip=2+Math.floor(r()*6);                 // short pauses, like breath
+      if(skip<=0&&r()<.012&&!P1.box(i*cw,j*lh)&&!P2.box(i*cw,j*lh))skip=2+Math.floor(r()*6);                 // short pauses, like breath
       const v=skip-->0||voids.some(f=>f(x,y));
       if(v!==hid){if(run)line+=hid?`<span class="v">${run}</span>`:run;run="";hid=v}
       run+="…"}
