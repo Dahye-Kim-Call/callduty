@@ -129,6 +129,36 @@
       "file": "",
       "link": "https://www.shazam.com/song/886425890/midnight-radio",
       "note": ""
+    },
+    {
+      "date": "2026-12-23",
+      "no": "02",
+      "type": "text",
+      "title": "Samuel Taylor Coleridge, ‘The Eolian Harp’",
+      "text": "Samuel Taylor Coleridge, “The Eolian Harp” — Composed at Clevedon, Somersetshire (1795). Poems on Various Subjects (1796) 수록.\n“My pensive Sara!”",
+      "file": "",
+      "link": "https://www.poetryfoundation.org/poems/52301/the-eolian-harp",
+      "note": "시 전문은 링크로만"
+    },
+    {
+      "date": "2026-12-23",
+      "no": "01",
+      "type": "text",
+      "title": "번역 — 샘 뷰캔-와츠, 4장 ‘장거리 | 통화(Long | Distance Calls)’",
+      "text": "Sam Buchan-Watts, ‘Long | Distance Calls’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 4장, pp. 79–97.",
+      "file": "",
+      "link": "https://doi.org/10.3366/9781399543194-009",
+      "note": "원문 (오픈 액세스, CC BY-NC)"
+    },
+    {
+      "date": "2026-12-23",
+      "no": "01",
+      "type": "text",
+      "title": "번역 — 케빈 리오던, 3장 ‘콜백: 현대극의 죽음과 전화’",
+      "text": "Kevin Riordan, ‘Callbacks: Death and the Telephone in Modern Drama’, Telepoetics: Writing the Phone in Literature, Culture and Theory, ed. S. Jackson, P. Leonard & A. Williams (Edinburgh University Press, 2026), 3장, pp. 61–78.",
+      "file": "",
+      "link": "https://doi.org/10.3366/9781399543194-008",
+      "note": "원문 (오픈 액세스, CC BY-NC)"
     }
   ]
 }
